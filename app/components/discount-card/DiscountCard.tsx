@@ -1,6 +1,5 @@
 "use client";
 
-import "./animations.css";
 
 import { BackCard } from "./BackCard";
 import { CardPanel } from "./CardPanel";
