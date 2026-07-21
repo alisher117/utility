@@ -18,7 +18,7 @@ function FrontCardBase({
 }: FrontCardProps) {
   return (
     <article
-      className={`relative flex aspect-[1.586/1] w-full flex-col justify-between bg-surface p-6 shadow-card rounded-card ${
+      className={`relative flex aspect-[1.586/1] w-[357] flex-col justify-between bg-surface p-6 shadow-card rounded-card ${
         animated ? "dc-anim-ready" : "opacity-0"
       }`}
       aria-label={brandName}
@@ -27,10 +27,10 @@ function FrontCardBase({
         <Image
           src={logoSrc}
           alt={logoAlt}
-          width={150}
-          height={31}
+          width={130}
+          height={27}
           priority
-          className="h-[26px] w-auto"
+          className="h-[22px] w-auto"
         />
       </header>
 

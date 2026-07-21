@@ -5,25 +5,26 @@ import { DiscountCard } from "@/app/components/discount-card";
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-      <header className="mx-auto w-full max-w-[960px] px-6 pt-8">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Discount Card
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground">
+        Discount Card
         </h1>
       </header>
+
 
       <DiscountCard
         front={{
           brandName: "FIRCaspian",
-          logoSrc: "/discount-card/logo.png",
+          logoSrc: "/discount-card/logo.svg",
           logoAlt: "FIRCaspian",
           headline: "STAFFING\nSOLUTIONS\nFOR BUSINESS",
         }}
         back={{
           brandName: "FIRCaspian",
-          logoSrc: "/discount-card/logo.png",
+          logoSrc: "/discount-card/logo.svg",
           logoAlt: "FIRCaspian",
           employeeLabel: "Employee Info",
-          qrSrc: "/discount-card/qr-code.svg",
+          qrSrc: "/discount-card/icon-qr-code.svg",
           qrAlt: "Employee QR code",
           website: "fircaspian.com",
           phone: "+7 712 275 32 72",
@@ -42,7 +43,7 @@ export default function Home() {
           saveLabel: "Save to phone",
           showQrLabel: "Show QR",
           hint: "Show this card with your ID at partner locations",
-          saveIconSrc: "/discount-card/icon-save-phone.svg",
+          saveIconSrc: "/discount-card/icon-phone.svg",
           qrIconSrc: "/discount-card/icon-qr.svg",
           discountsTitle: "Your discounts",
           discounts: [
