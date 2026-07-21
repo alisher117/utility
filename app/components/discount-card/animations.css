@@ -1,0 +1,38 @@
+@keyframes dc-hop-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dc-soft-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+.dc-anim-ready {
+  animation:
+    dc-hop-up 0.45s ease-out both,
+    dc-soft-blink 1.8s ease-in-out 0.45s 2;
+}
+
+.dc-anim-ready-delay {
+  animation:
+    dc-hop-up 0.45s ease-out 0.1s both,
+    dc-soft-blink 1.8s ease-in-out 0.55s 2;
+}
+
+.dc-anim-ready-delay-2 {
+  animation:
+    dc-hop-up 0.45s ease-out 0.2s both,
+    dc-soft-blink 1.8s ease-in-out 0.65s 2;
+}
