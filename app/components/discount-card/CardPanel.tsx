@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { memo } from "react";
 
+import { FillImage } from "./FillImage";
 import type { CardPanelAttrs } from "./types";
 
 type CardPanelProps = CardPanelAttrs & {
@@ -18,6 +18,9 @@ type CardPanelProps = CardPanelAttrs & {
 
 const btnClass =
   "flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-3 text-sm font-semibold text-brand transition-colors hover:bg-background";
+
+const iconBoxClass =
+  "size-4 min-h-3.5 max-h-5 min-w-3.5 max-w-5";
 
 function ContactButtons({
   phone,
@@ -48,13 +51,23 @@ function ContactButtons({
             href={`tel:${phone.replace(/\s+/g, "")}`}
             className={`${btnClass} shadow-card`}
           >
-            <Image src={callIconSrc} alt="" width={16} height={16} />
+            <FillImage
+              src={callIconSrc}
+              alt=""
+              sizes="20px"
+              className={iconBoxClass}
+            />
             {callLabel}
           </a>
         </li>
         <li>
           <a href={`mailto:${email}`} className={`${btnClass} shadow-card`}>
-            <Image src={messageIconSrc} alt="" width={16} height={16} />
+            <FillImage
+              src={messageIconSrc}
+              alt=""
+              sizes="20px"
+              className={iconBoxClass}
+            />
             {messageLabel}
           </a>
         </li>
@@ -139,7 +152,12 @@ function CardPanelBase({
                     onClick={onSaveToPhone}
                     className={`${btnClass} w-full`}
                   >
-                    <Image src={saveIconSrc} alt="" width={16} height={16} />
+                    <FillImage
+                      src={saveIconSrc}
+                      alt=""
+                      sizes="20px"
+                      className={iconBoxClass}
+                    />
                     {isSaved ? "Saved" : saveLabel}
                   </button>
                 </li>
@@ -149,7 +167,12 @@ function CardPanelBase({
                     onClick={onShowQr}
                     className={`${btnClass} w-full`}
                   >
-                    <Image src={qrIconSrc} alt="" width={16} height={16} />
+                    <FillImage
+                      src={qrIconSrc}
+                      alt=""
+                      sizes="20px"
+                      className={iconBoxClass}
+                    />
                     {isQrVisible ? "Hide QR" : showQrLabel}
                   </button>
                 </li>
