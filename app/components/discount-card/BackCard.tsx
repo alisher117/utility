@@ -28,7 +28,7 @@ function BackCardBase({
 
   return (
     <article
-      className={`relative flex aspect-[1.586/1] w-full flex-col bg-surface p-5 shadow-card rounded-card ${
+      className={`relative flex aspect-[1.586/1] w-[357] flex-col bg-surface p-6 shadow-card rounded-card ${
         animated ? "dc-anim-ready-delay" : "opacity-0"
       }`}
       aria-label={`${brandName} ${employeeLabel}`}
@@ -36,7 +36,7 @@ function BackCardBase({
       <header className="flex flex-1 items-start justify-between gap-3">
         <h2 className="flex items-center gap-2 pt-0.5 text-sm font-semibold text-foreground">
           <span
-            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand"
+            className="flex size-7 shrink-0 items-center justify-center"
             aria-hidden
           >
             <Image
@@ -61,9 +61,9 @@ function BackCardBase({
             <Image
               src={qrSrc}
               alt={qrAlt}
-              width={78}
-              height={78}
-              className="rounded-[4px] border border-brand p-[3px]"
+              width={60}
+              height={60}
+              className="rounded-[8px] border border-brand p-[3px]"
             />
           </figure>
         </div>
