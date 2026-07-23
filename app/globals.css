@@ -57,3 +57,7 @@
     dc-hop-up 0.45s ease-out 0.2s both,
     dc-soft-blink 1.8s ease-in-out 0.65s 2;
 }
+
+.dc-hop-up {
+  animation: dc-hop-up 0.5s ease-out both;
+}

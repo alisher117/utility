@@ -5,12 +5,11 @@ import { DiscountCard } from "@/app/components/discount-card";
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground">
-        Discount Card
+      <header className="mx-auto w-full min-w-0 max-w-dc px-4 pt-6 sm:px-6 sm:pt-8">
+        <h1 className="text-center text-xl font-bold tracking-tight text-foreground sm:text-left sm:text-2xl">
+          Discount Card
         </h1>
       </header>
-
 
       <DiscountCard
         front={{
@@ -18,6 +17,7 @@ export default function Home() {
           logoSrc: "/discount-card/logo.svg",
           logoAlt: "FIRCaspian",
           headline: "STAFFING\nSOLUTIONS\nFOR BUSINESS",
+          successIconSrc: "/discount-card/icon-success.svg",
         }}
         back={{
           brandName: "FIRCaspian",
@@ -30,7 +30,7 @@ export default function Home() {
           phone: "+7 712 275 32 72",
           email: "info@fircaspian.com",
           disclaimer:
-            "If you need to check the validity of this badge please scan QR-code",
+            "If you need to check the validity of this badge please scan QR code",
         }}
         panel={{
           callLabel: "Call",

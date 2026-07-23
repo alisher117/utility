@@ -9,7 +9,6 @@ type FillImageProps = {
   imgClassName?: string;
 };
 
-
 export function FillImage({
   src,
   alt,
@@ -19,7 +18,7 @@ export function FillImage({
   imgClassName = "object-contain",
 }: FillImageProps) {
   return (
-    <span className={`relative block shrink-0 overflow-hidden ${className}`}>
+    <span className={`relative block overflow-hidden ${className}`}>
       <Image
         src={src}
         alt={alt}
