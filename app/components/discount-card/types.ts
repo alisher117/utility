@@ -3,6 +3,7 @@ export type FrontCardAttrs = {
   logoSrc: string;
   logoAlt: string;
   headline: string;
+  successIconSrc: string;
 };
 
 export type BackCardAttrs = {

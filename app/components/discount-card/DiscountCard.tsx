@@ -1,6 +1,5 @@
 "use client";
 
-
 import { BackCard } from "./BackCard";
 import { CardPanel } from "./CardPanel";
 import { FrontCard } from "./FrontCard";
@@ -34,19 +33,21 @@ export function DiscountCard({ front, back, panel }: DiscountCardProps) {
   return (
     <section
       aria-label="Employee discount card"
-      className="mx-auto grid w-full max-w-dc gap-5 px-6 py-6 lg:grid-cols-2 lg:gap-12"
+      className="mx-auto grid w-full min-w-0 max-w-dc gap-4 px-4 py-4 pt-6 sm:gap-5 sm:px-6 sm:py-6 lg:grid-cols-2 lg:gap-12"
     >
       <section
         aria-label="Card faces"
-        className="flex flex-col gap-5"
+        className="flex min-w-0 flex-col gap-4 sm:gap-5"
       >
-        <FrontCard {...front} animated={ui.isReady} />
+        <div className="relative min-w-0 pt-3">
+          <FrontCard {...front} animated={ui.isReady} />
+        </div>
         <div
-          className={
+          className={`min-w-0 ${
             ui.isQrHighlighted
               ? "rounded-card ring-2 ring-brand ring-offset-2 ring-offset-background"
-              : undefined
-          }
+              : ""
+          }`}
         >
           <BackCard {...back} animated={ui.isReady} />
         </div>
@@ -55,7 +56,7 @@ export function DiscountCard({ front, back, panel }: DiscountCardProps) {
 
       <aside
         aria-label="Card details"
-        className="flex flex-col gap-5"
+        className="flex min-w-0 flex-col gap-4 sm:gap-5"
       >
         <CardPanel {...panelShared} variant="aside" />
       </aside>

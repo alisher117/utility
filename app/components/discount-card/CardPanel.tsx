@@ -17,10 +17,10 @@ type CardPanelProps = CardPanelAttrs & {
 };
 
 const btnClass =
-  "flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-3 text-sm font-semibold text-brand transition-colors hover:bg-background";
+  "flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-2.5 py-3 text-xs font-semibold text-brand transition-colors hover:bg-background sm:px-3 sm:text-sm";
 
 const iconBoxClass =
-  "size-4 min-h-3.5 max-h-5 min-w-3.5 max-w-5";
+  "size-4 min-h-3.5 max-h-5 min-w-3.5 max-w-5 shrink-0";
 
 function ContactButtons({
   phone,
@@ -43,10 +43,10 @@ function ContactButtons({
   return (
     <nav
       aria-label="Quick contact"
-      className={animated ? "dc-anim-ready-delay-2" : "opacity-0"}
+      className={`min-w-0 ${animated ? "dc-anim-ready-delay-2" : "opacity-0"}`}
     >
-      <ul className="grid grid-cols-2 gap-3">
-        <li>
+      <ul className="grid min-w-0 grid-cols-2 gap-2 sm:gap-3">
+        <li className="min-w-0">
           <a
             href={`tel:${phone.replace(/\s+/g, "")}`}
             className={`${btnClass} shadow-card`}
@@ -60,7 +60,7 @@ function ContactButtons({
             {callLabel}
           </a>
         </li>
-        <li>
+        <li className="min-w-0">
           <a href={`mailto:${email}`} className={`${btnClass} shadow-card`}>
             <FillImage
               src={messageIconSrc}
@@ -124,7 +124,7 @@ function CardPanelBase({
         <>
           <section
             aria-labelledby="card-actions-heading"
-            className={`bg-surface p-6 shadow-card rounded-card ${
+            className={`hidden min-w-0 bg-surface p-4 shadow-card rounded-card sm:p-6 lg:block ${
               animated ? "dc-anim-ready-delay-2" : "opacity-0"
             }`}
           >
@@ -144,13 +144,13 @@ function CardPanelBase({
               </p>
             </header>
 
-            <nav aria-label={title} className="mt-4">
-              <ul className="grid grid-cols-2 gap-3">
-                <li>
+            <nav aria-label={title} className="mt-4 min-w-0">
+              <ul className="grid min-w-0 grid-cols-2 gap-2 sm:gap-3">
+                <li className="min-w-0">
                   <button
                     type="button"
                     onClick={onSaveToPhone}
-                    className={`${btnClass} w-full`}
+                    className={btnClass}
                   >
                     <FillImage
                       src={saveIconSrc}
@@ -161,11 +161,11 @@ function CardPanelBase({
                     {isSaved ? "Saved" : saveLabel}
                   </button>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <button
                     type="button"
                     onClick={onShowQr}
-                    className={`${btnClass} w-full`}
+                    className={btnClass}
                   >
                     <FillImage
                       src={qrIconSrc}
@@ -184,7 +184,7 @@ function CardPanelBase({
 
           <section
             aria-labelledby="discounts-heading"
-            className={`bg-surface p-6 shadow-card rounded-card ${
+            className={`min-w-0 bg-surface p-4 shadow-card rounded-card sm:p-6 ${
               animated ? "dc-anim-ready-delay-2" : "opacity-0"
             }`}
           >
@@ -194,16 +194,19 @@ function CardPanelBase({
             >
               {discountsTitle}
             </h3>
-            <dl className="mt-5 space-y-4">
+            <dl className="mt-4 space-y-3 sm:mt-5 sm:space-y-4">
               {discounts.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-baseline justify-between gap-4 text-sm"
+                  className="flex min-w-0 items-baseline justify-between gap-3 text-sm"
                 >
-                  <dt className="text-foreground">{item.label}</dt>
-                  <dd className="m-0 shrink-0 font-semibold text-brand">
+                  <dt className="min-w-0 truncate text-foreground">
+                    {item.label}
+                  </dt>
+                  <dd className="shrink-0 font-semibold text-brand">
                     {item.value}
                   </dd>
+
                 </div>
               ))}
             </dl>
@@ -211,13 +214,13 @@ function CardPanelBase({
 
           <nav
             aria-label={partnersLabel}
-            className={animated ? "dc-anim-ready-delay-2" : "opacity-0"}
+            className={`min-w-0 ${animated ? "dc-anim-ready-delay-2" : "opacity-0"}`}
           >
             <a
               href={partnersHref}
-              className="flex items-center justify-between gap-3 rounded-2xl bg-surface px-6 py-4 text-sm shadow-card transition-colors hover:bg-background"
+              className="flex min-w-0 items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-4 text-sm shadow-card transition-colors hover:bg-background sm:px-6"
             >
-              <span className="font-medium text-foreground">
+              <span className="min-w-0 truncate font-medium text-foreground">
                 {partnersLabel}
               </span>
               <span className="shrink-0 font-semibold text-brand">
