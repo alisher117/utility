@@ -34,7 +34,7 @@ export function DiscountCard({ front, back, panel }: DiscountCardProps) {
   return (
     <section
       aria-label="Employee discount card"
-      className="mx-auto grid w-full max-w-[960px] gap-5 px-6 py-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12"
+      className="mx-auto grid w-full max-w-dc gap-5 px-6 py-6 lg:grid-cols-2 lg:gap-12"
     >
       <section
         aria-label="Card faces"
